@@ -3,6 +3,11 @@ dotenv.config();
 import express from 'express';
 import cors from 'cors';
 import axios from 'axios';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 app.use(cors());
@@ -166,6 +171,17 @@ app.get('/api/macro-data', async (req, res) => {
     console.error('Proxy Error:', error.response ? error.response.data : error.message);
     res.status(500).json({ error: 'Failed to fetch or process macro data.' });
   }
+});
+
+// =====================================================
+// Serve Production Frontend
+// =====================================================
+// Serve the static files from the React app's dist folder
+app.use(express.static(path.join(__dirname, 'dist')));
+
+// For any route that doesn't match the API, send back the React index.html
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
 
 app.listen(PORT, () => {

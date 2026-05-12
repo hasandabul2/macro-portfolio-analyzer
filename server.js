@@ -180,7 +180,7 @@ app.get('/api/macro-data', async (req, res) => {
 app.use(express.static(path.join(__dirname, 'dist')));
 
 // For any route that doesn't match the API, send back the React index.html
-app.get('*', (req, res) => {
+app.use((req, res) => {
   res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
 
